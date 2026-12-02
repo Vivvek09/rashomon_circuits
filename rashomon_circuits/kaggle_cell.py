@@ -4021,7 +4021,11 @@ def test_nf4():
     assert (Lq - L).norm() / L.norm() < 0.15
     ref = Q.nf4_bnb(L.cuda()) if torch.cuda.is_available() else None
     if ref is not None:
-        assert (ref.cpu().float() - Lq.to(torch.bfloat16).float()).abs().max() < 1e-2
+        # bnb quantizes the bf16-rounded weight; values on a code midpoint may flip to the
+        # neighbouring code, so compare on the same input and allow a tiny mismatch rate.
+        mine = Q.nf4(L.to(torch.bfloat16).float(), 64).to(torch.bfloat16).float()
+        mism = ((ref.cpu().float() - mine).abs() > 1e-2).float().mean().item()
+        assert mism < 0.01, mism
 
 
 def test_gptq_beats_rtn_on_output_error():
