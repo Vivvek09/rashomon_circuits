@@ -13,7 +13,7 @@ The pipeline is fully built and tested end to end on CPU, but the real Gemma-2-2
 | CPU smoke run, all stages | 0 failed jobs; 12 figures F0–F11, 27 tables | GPT-2 + random transcoders (format check only) |
 | BF16-weights path on CPU | All stages pass | Same dtype set-up Gemma uses on the T4 |
 | dtype check | Verified for FP32 and FP64 (CPU) | `logs/dtype_check_*.json` |
-| Kaggle single cell | Rebuilt, 4,286 lines, 16 embedded files | `kaggle/kaggle_cell.py` |
+| Kaggle single cell | Rebuilt, 4,286 lines, 16 embedded files | `rashomon_circuits/kaggle_cell.py` |
 | Real Gemma-2-2B run (2× T4) | **Not run yet** | The next step |
 
 The headline numbers (H1–H4, model vs lens) will exist only after the Kaggle run; this doc is updated when they do.
@@ -74,7 +74,7 @@ The project is one Python package (`rashomon_circuits/`, 3,869 lines) plus tests
 | `analysis.py` | 1,075 | All tables, figures F0–F11, hypothesis verdicts, `report.md` and `summary.json` |
 | `tests/test_units.py` | 163 | 10 unit tests: layouts, RTN/NF4 grids, GPTQ beats RTN, keys, metrics, stats, scheduling, trend/adjusted regression |
 | `kaggle/cell_template.py` | 218 | Cell driver: settings, install, smoke run, dtype print, auto-scale tiers, main run, zip |
-| `build_kaggle_cell.py` | 44 | Embeds the package into `kaggle/kaggle_cell.py` (4,286 lines) |
+| `build_kaggle_cell.py` | 44 | Embeds the package into `rashomon_circuits/kaggle_cell.py` (4,286 lines) |
 
 ## Implementation
 
@@ -167,7 +167,7 @@ Newest first.
 1. On Hugging Face, accept the google/gemma-2-2b licence and create a read token.
 2. New Kaggle notebook: Accelerator = GPU T4 x2, Internet = On.
 3. Add-ons → Secrets: add `HF_TOKEN` and attach it to the notebook.
-4. Paste the whole of `kaggle/kaggle_cell.py` into one code cell (edit only its SETTINGS block).
+4. Paste the whole of `rashomon_circuits/kaggle_cell.py` into one code cell (edit only its SETTINGS block).
 5. Save Version → Save & Run All (Commit); the run continues in the background for up to 12 h.
 6. Download `rashomon_results.zip` from the version's Output tab.
 

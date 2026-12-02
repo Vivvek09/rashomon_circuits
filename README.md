@@ -80,9 +80,9 @@ rashomon_circuits/
   analysis.py       all tables / figures / report with hypothesis verdicts
   worker.py, run.py one worker per GPU, resumable stages, deadline-aware orchestration
 tests/test_units.py     unit tests (GPTQ < RTN output error, NF4 grid, layouts, metrics, stats, scheduling)
-build_kaggle_cell.py    embeds the package into kaggle/kaggle_cell.py
+build_kaggle_cell.py    embeds the package into rashomon_circuits/kaggle_cell.py
 kaggle/cell_template.py the cell's driver code (settings, install, smoke, auto-scale, main run, zip)
-kaggle/kaggle_cell.py   the whole project as ONE Kaggle cell (generated; do not edit by hand)
+rashomon_circuits/kaggle_cell.py   the whole project as ONE Kaggle cell (generated; do not edit by hand)
 docs/project_doc.md              codebase, implementation, results and changelog (export of the living doc)
 docs/sample_report_cpu_smoke.md  what report.md looks like (CPU smoke run: GPT-2 + RANDOM transcoders,
                                  so the numbers mean nothing; it only shows the format)
@@ -107,7 +107,7 @@ docs/sample_report_cpu_smoke.md  what report.md looks like (CPU smoke run: GPT-2
    **Internet = On**.
 3. In the notebook, open **Add-ons → Secrets** and add a secret named `HF_TOKEN` that holds your token.
    Switch on "attach to notebook".
-4. Open `kaggle/kaggle_cell.py`. Copy its whole content into one code cell.
+4. Open `rashomon_circuits/kaggle_cell.py`. Copy its whole content into one code cell.
 5. Optional: edit the SETTINGS block at the top of the cell. `PRESET = "course"` is the default and is
    sized for one session.
 6. Click **Save Version → Save & Run All (Commit)**. A commit run continues in the background for up to
